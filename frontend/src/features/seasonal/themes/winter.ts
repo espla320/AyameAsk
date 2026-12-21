@@ -37,6 +37,6 @@ export const CHRISTMAS_THEME_MANIFEST: SeasonalManifest = {
     particle: "#ffffff",
     opacity: 0.9,
   },
-  slots: ["ask-form-decoration", "post-card-top"],
+  slots: ["below-navbar", "ask-form-decoration", "post-card-top"],
   effects: ["christmas"],
 };

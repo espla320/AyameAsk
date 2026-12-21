@@ -48,7 +48,7 @@ export function Navbar() {
           </Link>
         ))}
       </div>
-      <div className="flex min-w-0 items-center gap-2">
+      <div className="flex min-w-0 max-sm:shrink-0 items-center gap-2">
         <SeasonalPreferencesControl />
         {!loading && user ? (
           <>

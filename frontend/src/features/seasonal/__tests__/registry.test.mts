@@ -107,11 +107,11 @@ test("accepts a valid explicitly registered manifest", () => {
   assert.equal(isValidThemeId("../escape"), false);
 });
 
-test("Christmas uses the winter snowcap slots and replaces the winter scene", () => {
+test("Christmas adds a mobile header alongside the winter snowcap slots", () => {
   const christmas = getTheme(CHRISTMAS_THEME_ID);
   assert.ok(christmas);
   assert.equal(christmas.category, "festival");
   assert.equal(christmas.renderer, "winter");
-  assert.deepEqual(christmas.slots, ["ask-form-decoration", "post-card-top"]);
+  assert.deepEqual(christmas.slots, ["below-navbar", "ask-form-decoration", "post-card-top"]);
   assert.deepEqual(christmas.effects, ["christmas"]);
 });

@@ -12,14 +12,37 @@ const fittings = Array.from({ length: 15 }, (_, index) => {
   };
 });
 
-function Garland({ side }: { side: "left" | "right" }) {
-  const id = `seasonal-garland-${side}`;
-  const drops: Partial<Record<number, number>> = side === "left"
-    ? { 2: 63, 6: 33, 10: 48 }
-    : { 2: 35, 6: 60, 10: 29 };
+const compactFittings = Array.from({ length: 10 }, (_, index) => {
+  const t = 0.057 + index * 0.098;
+  return {
+    x: -5 + 166 * t - 5 * t * t,
+    y: 5 + 112 * t - 123 * t * t,
+  };
+});
+
+type Side = "left" | "right";
+
+const drops: Record<Side, Partial<Record<number, number>>> = {
+  left: { 2: 63, 6: 33, 10: 48 },
+  right: { 2: 35, 6: 60, 10: 29 },
+};
+
+const compactDrops: typeof drops = {
+  left: { 2: 21, 6: 14 },
+  right: { 2: 16, 6: 20 },
+};
+
+function Garland({ side, compact = false }: { side: Side; compact?: boolean }) {
+  const id = `seasonal-garland-${compact ? "compact-" : ""}${side}`;
+  const ornaments = (compact ? compactDrops : drops)[side];
+  const positions = compact ? compactFittings : fittings;
 
   return (
-    <svg className="seasonal-christmas__garland" viewBox="0 0 407 200" focusable="false">
+    <svg
+      className="seasonal-christmas__garland"
+      viewBox={compact ? "0 0 156 78" : "0 0 407 200"}
+      focusable="false"
+    >
       <defs>
         <radialGradient id={`${id}-light`}>
           <stop stopColor="#ffffec" />
@@ -41,16 +64,27 @@ function Garland({ side }: { side: "left" | "right" }) {
           <path d="M0 0V11L-8 21L-5 13L-11 8H-3Z" fill="#fff0bb" />
         </g>
       </defs>
-      <path d="M-8 31Q178 158 389-13" stroke="#675132" fill="none" strokeWidth="1.6" />
-      {fittings.map(({ x, y }, i) => {
-        const drop = drops[i];
+      <path
+        d={compact ? "M-5 5Q78 61 156 -6" : "M-8 31Q178 158 389-13"}
+        stroke={compact ? "#876b42" : "#675132"}
+        fill="none"
+        strokeWidth={compact ? 1.15 : 1.6}
+      />
+      {positions.map(({ x, y }, i) => {
+        const drop = ornaments[i];
         return drop ? (
           <g key={i} transform={`translate(${x} ${y})`}>
             <path stroke="#b08646" d={`M0 0V${drop}`} />
-            <use y={drop} href={`#${id}-${i === 6 ? "ball" : "star"}`} />
+            <use
+              transform={`translate(0 ${drop}) scale(${compact ? 0.56 : 1})`}
+              href={`#${id}-${i === 6 ? "ball" : "star"}`}
+            />
           </g>
         ) : (
-          <g key={i} transform={`translate(${x} ${y}) rotate(${Math.cos(i * 2) * 16})`}>
+          <g
+            key={i}
+            transform={`translate(${x} ${y}) rotate(${Math.cos(i * 2) * 16}) scale(${compact ? 0.65 : 1})`}
+          >
             <path stroke="#654822" strokeWidth="4" d="M0 0V6" />
             <g className="seasonal-christmas__bulb" style={{ animationDelay: `-${i * 0.46}s` }}>
               <circle cy="10" r="21" fill={`url(#${id}-light)`} />
@@ -60,6 +94,17 @@ function Garland({ side }: { side: "left" | "right" }) {
         );
       })}
     </svg>
+  );
+}
+
+// In normal flow so the small-screen decorations scroll away with the navbar.
+export function ChristmasHeader() {
+  return (
+    <div className="seasonal-christmas__header" aria-hidden="true">
+      <Garland side="left" compact />
+      <div className="seasonal-christmas__padoru" />
+      <Garland side="right" compact />
+    </div>
   );
 }
 
