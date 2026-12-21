@@ -12,6 +12,7 @@ const THIN_SNOW = 2;
 const MEDIUM_SNOW = 8;
 const THICK_SNOW = 18;
 const MAX_FLAKE_SIZE = 24;
+const MAX_CANVAS_SCALE = 1.25;
 
 interface Snowflake {
   sprite: HTMLImageElement;
@@ -77,7 +78,7 @@ export default function WinterSnow({ motion, tokens }: SeasonalEffectProps) {
       if (!canvas || !context) return;
       width = canvas.clientWidth;
       height = canvas.clientHeight;
-      const scale = Math.min(window.devicePixelRatio || 1, 2);
+      const scale = Math.min(window.devicePixelRatio || 1, MAX_CANVAS_SCALE);
       canvas.width = Math.round(width * scale);
       canvas.height = Math.round(height * scale);
       context.setTransform(scale, 0, 0, scale, 0, 0);
