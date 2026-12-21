@@ -1,5 +1,6 @@
 import {
   ANNIVERSARY_THEME_ID,
+  CHRISTMAS_THEME_ID,
   EARLY_FALL_THEME_ID,
   LATE_FALL_THEME_ID,
   WINTER_THEME_ID,
@@ -8,6 +9,7 @@ import type { SeasonalScheduleWindow } from "./schedule-resolver";
 
 export {
   ANNIVERSARY_THEME_ID,
+  CHRISTMAS_THEME_ID,
   EARLY_FALL_THEME_ID,
   LATE_FALL_THEME_ID,
   WINTER_THEME_ID,
@@ -49,4 +51,11 @@ export const SEASONAL_SCHEDULES: readonly SeasonalScheduleWindow[] = [
     priority: 10,
   },
   ANNIVERSARY_SCHEDULE,
+  {
+    kind: "fixed",
+    themeId: CHRISTMAS_THEME_ID,
+    start: "2026-12-24T00:00:00+08:00",
+    end: "2026-12-27T00:00:00+08:00",
+    priority: 100,
+  },
 ];

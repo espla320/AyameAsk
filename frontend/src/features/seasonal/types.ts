@@ -21,6 +21,7 @@ export const SEASONAL_EFFECT_IDS = [
   "anniversary-stars",
   "fall-leaves",
   "winter-snow",
+  "christmas",
 ] as const;
 
 export type SeasonalEffectId = (typeof SEASONAL_EFFECT_IDS)[number];

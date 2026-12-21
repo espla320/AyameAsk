@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   ANNIVERSARY_THEME_ID,
+  CHRISTMAS_THEME_ID,
   DEFAULT_THEME_ID,
   DEMO_THEME_ID,
   EARLY_FALL_THEME_ID,
@@ -104,4 +105,13 @@ test("accepts a valid explicitly registered manifest", () => {
   assert.ok(isValidThemeId("test-theme"));
   assert.equal(isValidThemeId("none"), false);
   assert.equal(isValidThemeId("../escape"), false);
+});
+
+test("Christmas uses the winter snowcap slots and replaces the winter scene", () => {
+  const christmas = getTheme(CHRISTMAS_THEME_ID);
+  assert.ok(christmas);
+  assert.equal(christmas.category, "festival");
+  assert.equal(christmas.renderer, "winter");
+  assert.deepEqual(christmas.slots, ["ask-form-decoration", "post-card-top"]);
+  assert.deepEqual(christmas.effects, ["christmas"]);
 });

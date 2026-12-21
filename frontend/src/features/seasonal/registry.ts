@@ -7,13 +7,14 @@ import {
   type SeasonalSlotName,
 } from "./types";
 import { FALL_THEME_MANIFESTS } from "./themes/fall";
-import { WINTER_THEME_MANIFEST } from "./themes/winter";
+import { CHRISTMAS_THEME_MANIFEST, WINTER_THEME_MANIFEST } from "./themes/winter";
 import { ANNIVERSARY_THEME_ID } from "./theme-ids";
 
 export const DEFAULT_THEME_ID = "none";
 export const DEMO_THEME_ID = "demo";
 export {
   ANNIVERSARY_THEME_ID,
+  CHRISTMAS_THEME_ID,
   EARLY_FALL_THEME_ID,
   LATE_FALL_THEME_ID,
   WINTER_THEME_ID,
@@ -175,3 +176,4 @@ registerTheme({
 
 for (const manifest of FALL_THEME_MANIFESTS) registerTheme(manifest);
 registerTheme(WINTER_THEME_MANIFEST);
+registerTheme(CHRISTMAS_THEME_MANIFEST);

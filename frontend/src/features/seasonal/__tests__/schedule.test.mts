@@ -205,3 +205,27 @@ test("calendar source gives anniversary priority, then resumes late fall", async
     nextTransitionAt: "2026-11-30T16:00:00.000Z",
   });
 });
+
+test("Christmas overrides winter for December 24–26 in China only in 2026", async () => {
+  const snapshot = (timestamp: string) =>
+    new SeasonalCalendarSource(() => new Date(timestamp)).getSnapshot();
+
+  const before = await snapshot("2026-12-23T15:59:59.999Z");
+  assert.equal(before.themeId, WINTER_THEME_ID);
+  assert.equal(before.nextTransitionAt, "2026-12-23T16:00:00.000Z");
+
+  for (const timestamp of [
+    "2026-12-23T16:00:00.000Z",
+    "2026-12-25T12:00:00+08:00",
+    "2026-12-26T15:59:59.999Z",
+  ]) {
+    const during = await snapshot(timestamp);
+    assert.equal(during.themeId, "christmas-2026");
+    assert.equal(during.nextTransitionAt, "2026-12-26T16:00:00.000Z");
+  }
+
+  const after = await snapshot("2026-12-26T16:00:00.000Z");
+  assert.equal(after.themeId, WINTER_THEME_ID);
+  assert.equal(after.nextTransitionAt, "2027-02-28T16:00:00.000Z");
+  assert.equal((await snapshot("2027-12-25T12:00:00+08:00")).themeId, WINTER_THEME_ID);
+});

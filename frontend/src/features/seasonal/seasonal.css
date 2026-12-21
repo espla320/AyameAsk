@@ -951,3 +951,129 @@ html[data-seasonal-renderer="fall"] .card.fabric-card {
 .seasonal-winter-snowcap:is([data-motion="reduced"], [data-motion="off"]) [data-snow-stage="thin"] {
   display: block;
 }
+
+/* ── Christmas ──────────────────────────────────────────────────────── */
+
+.seasonal-christmas {
+  background: linear-gradient(
+    rgba(255, 247, 221, 0.42),
+    rgba(255, 248, 232, 0.49) 55%,
+    rgba(250, 253, 255, 0.66)
+  );
+}
+
+.seasonal-christmas__side {
+  display: none;
+  position: absolute;
+  top: 56px;
+  bottom: 0;
+  /* Each side fits in the gutter beside the 600px content column. */
+  width: calc(50% - 300px);
+  max-width: 590px;
+  overflow: hidden;
+}
+
+.seasonal-christmas__side--left {
+  left: 0;
+}
+
+.seasonal-christmas__side--right {
+  right: 0;
+}
+
+.seasonal-christmas__garland {
+  display: block;
+  width: min(98%, 46vh, 435px);
+}
+
+.seasonal-christmas__side--right .seasonal-christmas__garland {
+  margin-left: auto;
+  transform: scaleX(-1);
+}
+
+.seasonal-christmas__padoru,
+.seasonal-christmas__wordmark {
+  background: center / contain no-repeat;
+}
+
+.seasonal-christmas__padoru {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  top: min(50%, 410px);
+  left: 45%;
+  width: min(59%, 280px, 43vh);
+  aspect-ratio: 1;
+  filter: url("#seasonal-christmas-ink") drop-shadow(0 2px 3px #75462614);
+}
+
+.seasonal-christmas__wordmark {
+  margin: -6% auto 0;
+  width: min(69%, 320px, 50vh);
+  aspect-ratio: 622 / 500;
+  filter: drop-shadow(0 3px 2px rgba(95, 53, 17, 0.1));
+}
+
+.seasonal-christmas__side::before,
+.seasonal-christmas__side::after,
+[data-seasonal-theme="christmas-2026"] .ask .seasonal-winter-snowcap::after {
+  content: "✦";
+  position: absolute;
+  color: var(--seasonal-accent);
+  text-shadow: 0 0 6px var(--seasonal-glow);
+  font-size: 18px;
+  line-height: 1;
+  opacity: 0.8;
+}
+
+.seasonal-christmas__side::before {
+  top: 28%;
+  left: 12%;
+}
+
+.seasonal-christmas__side::after {
+  top: 61%;
+  right: 15%;
+  animation-delay: -1.8s;
+}
+
+[data-seasonal-theme="christmas-2026"] .ask .seasonal-winter-snowcap::after {
+  top: -12px;
+  left: 32%;
+  text-shadow: min(30vw, 215px) 0 var(--seasonal-accent);
+  font-size: 14px;
+}
+
+@media (min-width: 1120px) {
+  .seasonal-christmas__side {
+    display: block;
+  }
+
+  .seasonal-christmas__padoru {
+    background-image: url("/seasonal/christmas/padoru-still.webp");
+  }
+
+  .seasonal-christmas__wordmark {
+    background-image: url("/seasonal/christmas/merry-christmas.webp");
+  }
+}
+
+@media (min-width: 1120px) and (prefers-reduced-motion: no-preference) {
+  .seasonal-scene[data-motion="full"] .seasonal-christmas__padoru {
+    background-image: url("/seasonal/christmas/padoru.gif");
+  }
+
+  .seasonal-scene[data-motion="full"] .seasonal-christmas__bulb,
+  .seasonal-scene[data-motion="full"] .seasonal-christmas__side::before,
+  .seasonal-scene[data-motion="full"] .seasonal-christmas__side::after {
+    animation-name: seasonal-christmas-twinkle;
+    animation-duration: 3s;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+    animation-timing-function: ease-in-out;
+  }
+}
+
+@keyframes seasonal-christmas-twinkle {
+  from { opacity: 0.57; }
+  to { opacity: 1; }
+}
