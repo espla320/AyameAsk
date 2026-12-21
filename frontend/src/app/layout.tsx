@@ -4,7 +4,7 @@ import "./globals.css";
 import "../features/seasonal/seasonal.css";
 import { Navbar } from "@/components/navbar";
 import { AccountAuthProvider } from "@/lib/account-auth";
-import { SeasonalRoot } from "@/features/seasonal";
+import { SeasonalRoot, SeasonalSlot } from "@/features/seasonal";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -37,6 +37,7 @@ export default function RootLayout({
         <SeasonalRoot>
           <AccountAuthProvider>
             <Navbar />
+            <SeasonalSlot name="below-navbar" />
             {children}
           </AccountAuthProvider>
         </SeasonalRoot>

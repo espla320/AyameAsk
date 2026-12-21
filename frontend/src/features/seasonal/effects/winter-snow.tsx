@@ -38,7 +38,12 @@ function loadSprite(src: string): HTMLImageElement {
   return image;
 }
 
-export default function WinterSnow({ motion, tokens }: SeasonalEffectProps) {
+interface SnowfallProps {
+  opacity: number;
+  accumulate: boolean;
+}
+
+export function Snowfall({ opacity, accumulate }: SnowfallProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const snowDepth = useRef(new WeakMap<HTMLSpanElement, number>());
 
@@ -90,6 +95,7 @@ export default function WinterSnow({ motion, tokens }: SeasonalEffectProps) {
     function measureTargets() {
       snowfallTop = Math.max(0, document.querySelector(".navbar")?.getBoundingClientRect().bottom ?? 0);
       targets = [];
+      if (!accumulate) return;
       for (const element of document.querySelectorAll<HTMLSpanElement>(`.${WINTER_SNOWCAP_CLASS}`)) {
         const bounds = element.getBoundingClientRect();
         if (bounds.top >= snowfallTop && bounds.top < height && bounds.width > 0) {
@@ -155,17 +161,15 @@ export default function WinterSnow({ motion, tokens }: SeasonalEffectProps) {
       window.removeEventListener("resize", resize);
       window.removeEventListener("scroll", invalidateMeasurements);
     };
-  }, [motion]);
+  }, [accumulate]);
 
+  return <canvas ref={canvasRef} className="seasonal-winter-canvas" style={{ opacity }} />;
+}
+
+export default function WinterSnow({ motion, tokens }: SeasonalEffectProps) {
   return (
     <div className="seasonal-effect seasonal-effect--winter">
-      {motion === "full" && (
-        <canvas
-          ref={canvasRef}
-          className="seasonal-winter-canvas"
-          style={{ opacity: tokens.opacity }}
-        />
-      )}
+      {motion === "full" && <Snowfall opacity={tokens.opacity} accumulate />}
       <picture className="seasonal-winter-wordmark">
         <source srcSet={`${WINTER_WORDMARK}.webp`} type="image/webp" />
         <img src={`${WINTER_WORDMARK}.png`} alt="" draggable={false} loading="lazy" />

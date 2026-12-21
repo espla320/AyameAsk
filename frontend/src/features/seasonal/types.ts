@@ -4,6 +4,7 @@ export type SeasonalCategory = "season" | "festival";
 
 export const SEASONAL_SLOT_NAMES = [
   "navbar-accent",
+  "below-navbar",
   "post-card-corner",
   "post-card-top",
   "ask-form-decoration",
@@ -21,6 +22,7 @@ export const SEASONAL_EFFECT_IDS = [
   "anniversary-stars",
   "fall-leaves",
   "winter-snow",
+  "christmas",
 ] as const;
 
 export type SeasonalEffectId = (typeof SEASONAL_EFFECT_IDS)[number];

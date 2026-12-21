@@ -64,6 +64,10 @@ const SLOT_REGISTRY: Record<
     "post-card-corner": FallCardCorner,
   },
   winter: {
+    "below-navbar": dynamic(() => import("./effects/christmas").then((m) => m.ChristmasHeader), {
+      ssr: false,
+      loading: () => null,
+    }),
     "ask-form-decoration": WinterSnowcap,
     "post-card-top": WinterSnowcap,
   },

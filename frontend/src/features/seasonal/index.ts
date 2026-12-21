@@ -9,6 +9,7 @@ export {
   DEFAULT_THEME_ID,
   DEMO_THEME_ID,
   ANNIVERSARY_THEME_ID,
+  CHRISTMAS_THEME_ID,
   getRegisteredThemeIds,
   getTheme,
   isValidThemeId,

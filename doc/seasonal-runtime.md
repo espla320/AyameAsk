@@ -55,6 +55,7 @@ http://localhost:3000/?seasonalPreview=anniversary-2026
 http://localhost:3000/?seasonalPreview=early-fall
 http://localhost:3000/?seasonalPreview=late-fall
 http://localhost:3000/?seasonalPreview=winter
+http://localhost:3000/?seasonalPreview=christmas-2026
 ```
 
 - 删除参数即可恢复自动排期，未注册的 id 也会回到自动排期。
@@ -123,6 +124,16 @@ http://localhost:3000/?seasonalPreview=winter
 冬季素材位于 `frontend/public/seasonal/winter/`。完整动画模式下，页面在导航栏下方飘雪，
 提问表单和投稿卡片顶部逐步积雪。减少或关闭动画时，表单和卡片显示静态薄雪。
 Winter 艺术字显示在宽屏右侧。
+
+## 2026 圣诞主题
+
+北京时间 2026 年 12 月 24 日 00:00 至 12 月 27 日 00:00（不含），固定活动
+`christmas-2026` 优先于年度冬季主题，结束后自动恢复 `winter`。该活动不按年重复。
+
+圣诞主题复用冬季飘雪与表单、卡片顶部薄雪。宽屏两侧显示灯串、Padoru 和圣诞艺术字，
+本地素材位于 `frontend/public/seasonal/christmas/`。减少或关闭动画时使用静态图，
+停用飘雪和灯光动画。宽度小于 1120px 时，灯串和 Padoru 改在导航栏下方的
+`below-navbar` 插槽中显示，随页面滚动，隐藏艺术字。关闭装扮时插槽不占空间。
 
 ## 换成 Go API 数据源
 

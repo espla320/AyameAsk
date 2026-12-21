@@ -1,4 +1,4 @@
-import { WINTER_THEME_ID } from "../theme-ids";
+import { CHRISTMAS_THEME_ID, WINTER_THEME_ID } from "../theme-ids";
 import type { SeasonalManifest } from "../types";
 
 const WINTER_ASSET_ROOT = "/seasonal/winter";
@@ -24,4 +24,19 @@ export const WINTER_THEME_MANIFEST: SeasonalManifest = {
   },
   slots: ["ask-form-decoration", "post-card-top"],
   effects: ["winter-snow"],
+};
+
+export const CHRISTMAS_THEME_MANIFEST: SeasonalManifest = {
+  id: CHRISTMAS_THEME_ID,
+  name: "2026 圣诞节",
+  category: "festival",
+  renderer: "winter",
+  tokens: {
+    accent: "#bc873d",
+    glow: "rgba(255, 234, 147, 0.65)",
+    particle: "#ffffff",
+    opacity: 0.9,
+  },
+  slots: ["below-navbar", "ask-form-decoration", "post-card-top"],
+  effects: ["christmas"],
 };
