@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
@@ -240,6 +240,23 @@ export default function HomePage() {
     }
   };
 
+  // Editing the draft only needs to update the form and its live preview.
+  const questionCards = useMemo(
+    () => questions.map((question) => (
+      <PostCard
+        key={question.id}
+        data={question}
+        isLoggedIn={isLoggedIn}
+        emojiUpdates={emojiUpdates}
+        archiveUpdates={archiveUpdates}
+        remoteCursors={getRemoteCursors(question.id)}
+        onCursorMove={(x, y) => handleCardCursor(question.id, x, y)}
+        onCursorLeave={() => handleCardCursorLeave(question.id)}
+      />
+    )),
+    [questions, isLoggedIn, emojiUpdates, archiveUpdates, getRemoteCursors, handleCardCursor, handleCardCursorLeave]
+  );
+
   // Preview card data
   const previewCard: Question | null = content && selectedTag ? {
     id: 0,
@@ -454,18 +471,7 @@ export default function HomePage() {
       </div>
 
       {/* Questions List */}
-      {questions.map((question) => (
-        <PostCard
-          key={question.id}
-          data={question}
-          isLoggedIn={isLoggedIn}
-          emojiUpdates={emojiUpdates}
-          archiveUpdates={archiveUpdates}
-          remoteCursors={getRemoteCursors(question.id)}
-          onCursorMove={(x, y) => handleCardCursor(question.id, x, y)}
-          onCursorLeave={() => handleCardCursorLeave(question.id)}
-        />
-      ))}
+      {questionCards}
 
       {/* Load More */}
       <div ref={loadMoreRef} className="py-4 text-primary text-center">
