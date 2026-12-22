@@ -1,11 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import {
-  WINTER_SNOWCAP_CLASS,
-  WINTER_SNOWFLAKES,
-  WINTER_WORDMARK,
-} from "../themes/winter";
+import { WINTER_SNOWCAP_CLASS, WINTER_SNOWFLAKES } from "../themes/winter";
 import type { SeasonalEffectProps } from "./effect-types";
 
 const THIN_SNOW = 2;
@@ -167,13 +163,11 @@ export function Snowfall({ opacity, accumulate }: SnowfallProps) {
 }
 
 export default function WinterSnow({ motion, tokens }: SeasonalEffectProps) {
+  if (motion !== "full") return null;
+
   return (
     <div className="seasonal-effect seasonal-effect--winter">
-      {motion === "full" && <Snowfall opacity={tokens.opacity} accumulate />}
-      <picture className="seasonal-winter-wordmark">
-        <source srcSet={`${WINTER_WORDMARK}.webp`} type="image/webp" />
-        <img src={`${WINTER_WORDMARK}.png`} alt="" draggable={false} loading="lazy" />
-      </picture>
+      <Snowfall opacity={tokens.opacity} accumulate />
     </div>
   );
 }

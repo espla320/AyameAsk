@@ -898,29 +898,6 @@ html[data-seasonal-renderer="fall"] .card.fabric-card {
   height: 100%;
 }
 
-.seasonal-winter-wordmark {
-  display: none;
-  position: absolute;
-  top: clamp(112px, 27vh, 260px);
-  /* Center horizontally in the space next to the 600px content column. */
-  left: calc(75% + 150px);
-  width: clamp(210px, 18vw, 290px);
-  transform: translateX(-50%);
-  user-select: none;
-}
-
-@media (min-width: 1120px) {
-  .seasonal-winter-wordmark {
-    display: block;
-  }
-}
-
-.seasonal-winter-wordmark img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
 .seasonal-winter-snowcap {
   position: absolute;
   z-index: 6;

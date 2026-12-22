@@ -123,7 +123,6 @@ http://localhost:3000/?seasonalPreview=christmas-2026
 
 冬季素材位于 `frontend/public/seasonal/winter/`。完整动画模式下，页面在导航栏下方飘雪，
 提问表单和投稿卡片顶部逐步积雪。减少或关闭动画时，表单和卡片显示静态薄雪。
-Winter 艺术字显示在宽屏右侧。
 
 ## 2026 圣诞主题
 
