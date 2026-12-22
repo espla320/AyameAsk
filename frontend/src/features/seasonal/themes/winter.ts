@@ -3,7 +3,6 @@ import type { SeasonalManifest } from "../types";
 
 const WINTER_ASSET_ROOT = "/seasonal/winter";
 
-export const WINTER_WORDMARK = `${WINTER_ASSET_ROOT}/wordmarks/winter-wordmark`;
 export const WINTER_SNOWFLAKES = ["snow-dot", "snowflake-01", "snowflake-02"].map(
   (name) => `${WINTER_ASSET_ROOT}/particles/${name}`
 );
