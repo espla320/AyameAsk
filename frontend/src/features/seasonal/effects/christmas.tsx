@@ -12,14 +12,6 @@ const fittings = Array.from({ length: 15 }, (_, index) => {
   };
 });
 
-const compactFittings = Array.from({ length: 10 }, (_, index) => {
-  const t = 0.057 + index * 0.098;
-  return {
-    x: -5 + 166 * t - 5 * t * t,
-    y: 5 + 112 * t - 123 * t * t,
-  };
-});
-
 type Side = "left" | "right";
 
 const drops: Record<Side, Partial<Record<number, number>>> = {
@@ -27,20 +19,12 @@ const drops: Record<Side, Partial<Record<number, number>>> = {
   right: { 2: 35, 6: 60, 10: 29 },
 };
 
-const compactDrops: typeof drops = {
-  left: { 2: 21, 6: 14 },
-  right: { 2: 16, 6: 20 },
-};
-
 function Garland({ side, compact = false }: { side: Side; compact?: boolean }) {
   const id = `seasonal-garland-${compact ? "compact-" : ""}${side}`;
-  const ornaments = (compact ? compactDrops : drops)[side];
-  const positions = compact ? compactFittings : fittings;
-
   return (
     <svg
       className="seasonal-christmas__garland"
-      viewBox={compact ? "0 0 156 78" : "0 0 407 200"}
+      viewBox="0 0 407 200"
       focusable="false"
     >
       <defs>
@@ -65,25 +49,25 @@ function Garland({ side, compact = false }: { side: Side; compact?: boolean }) {
         </g>
       </defs>
       <path
-        d={compact ? "M-5 5Q78 61 156 -6" : "M-8 31Q178 158 389-13"}
-        stroke={compact ? "#876b42" : "#675132"}
+        d="M-8 31Q178 158 389-13"
+        stroke="#675132"
         fill="none"
-        strokeWidth={compact ? 1.15 : 1.6}
+        strokeWidth="1.6"
       />
-      {positions.map(({ x, y }, i) => {
-        const drop = ornaments[i];
+      {fittings.map(({ x, y }, i) => {
+        const drop = compact ? undefined : drops[side][i];
         return drop ? (
           <g key={i} transform={`translate(${x} ${y})`}>
             <path stroke="#b08646" d={`M0 0V${drop}`} />
             <use
-              transform={`translate(0 ${drop}) scale(${compact ? 0.56 : 1})`}
+              transform={`translate(0 ${drop})`}
               href={`#${id}-${i === 6 ? "ball" : "star"}`}
             />
           </g>
         ) : (
           <g
             key={i}
-            transform={`translate(${x} ${y}) rotate(${Math.cos(i * 2) * 16}) scale(${compact ? 0.65 : 1})`}
+            transform={`translate(${x} ${y}) rotate(${Math.cos(i * 2) * 16})`}
           >
             <path stroke="#654822" strokeWidth="4" d="M0 0V6" />
             <g className="seasonal-christmas__bulb" style={{ animationDelay: `-${i * 0.46}s` }}>
@@ -97,12 +81,104 @@ function Garland({ side, compact = false }: { side: Side; compact?: boolean }) {
   );
 }
 
-// In normal flow so the small-screen decorations scroll away with the navbar.
+// One cell per stitch. Group by thread so each motif needs only a few SVG paths.
+const threads = { g: "#b68235", p: "#436b53", r: "#ac3a31", b: "#92643c" };
+
+function embroidery(rows: string[]) {
+  return Object.entries(threads).map(([thread, color]) => {
+    let path = "";
+    rows.forEach((row, y) => {
+      [...row].forEach((cell, x) => {
+        if (cell === thread) {
+          path += `M${x}.14 ${y}.14l.72 .72m-.72 0l.72 -.72`;
+        }
+      });
+    });
+    return path && <path key={thread} stroke={color} d={path} />;
+  });
+}
+
+const pine = embroidery([
+  "......g......",
+  ".....ggg.....",
+  "......g......",
+  ".....ppp.....",
+  "....ppppp....",
+  "...ppprppp...",
+  ".....ppp.....",
+  "....pgppp....",
+  "...ppppppp...",
+  "..pppppgrpp..",
+  "....ppppp....",
+  "...ppppgpp...",
+  "..pprpppppp..",
+  ".ppppppppgpp.",
+  "ppppppppppppp",
+  ".....bbb.....",
+  ".....bbb.....",
+]);
+
+const snowflake = embroidery([
+  "......g......",
+  "...g..g..g...",
+  "....g.g.g....",
+  ".g...ggg...g.",
+  "..g...g...g..",
+  "...g.ggg.g...",
+  "ggggggggggggg",
+  "...g.ggg.g...",
+  "..g...g...g..",
+  ".g...ggg...g.",
+  "....g.g.g....",
+  "...g..g..g...",
+  "......g......",
+]);
+
+const star = embroidery(["..g..", ".ggg.", "ggggg", ".ggg.", "..g.."]);
+
+function Forest({ side }: { side: Side }) {
+  const ridge = side === "left"
+    ? "M-10 52 Q95 30 173 68 T419 109"
+    : "M0 104 Q90 102 201 64 T420 58";
+  const trees = side === "left"
+    ? [[62, 28, 3.1, 0.59], [126, 17, 5.1, 0.77], [195, 64, 2.6, 0.48]]
+    : [[243, 51, 3.1, 0.51], [314, 5, 4.8, 0.73], [375, 32, 2.7, 0.59]];
+
+  return (
+    <svg className="seasonal-christmas__forest" viewBox="0 -40 410 176" focusable="false">
+      <path d={`${ridge}V140H0Z`} fill="#fffdfa" opacity=".49" />
+      <path d={ridge} fill="none" stroke="#ac8850" strokeOpacity=".48" strokeDasharray="4 5" strokeWidth="1.4" />
+      <g strokeWidth=".34" strokeLinecap="round">
+        {trees.map(([x, y, scale, opacity]) => (
+          <g key={x} transform={`translate(${x} ${y}) scale(${scale}) translate(-6.5 -8.5)`} opacity={opacity}>
+            {pine}
+          </g>
+        ))}
+      </g>
+    </svg>
+  );
+}
+
+function ChristmasSide({ side }: { side: Side }) {
+  return (
+    <div className={`seasonal-christmas__side seasonal-christmas__side--${side}`}>
+      <Garland side={side} />
+      <svg className="seasonal-christmas__flake" viewBox="0 0 13 13" strokeWidth=".34" strokeLinecap="round" focusable="false">
+        {snowflake}
+      </svg>
+      <Forest side={side} />
+    </div>
+  );
+}
+
+// Scroll with the navbar without pushing the form down.
 export function ChristmasHeader() {
   return (
     <div className="seasonal-christmas__header" aria-hidden="true">
       <Garland side="left" compact />
-      <div className="seasonal-christmas__padoru" />
+      <svg width="15" height="15" viewBox="0 0 5 5" strokeWidth=".34" strokeLinecap="round" focusable="false">
+        {star}
+      </svg>
       <Garland side="right" compact />
     </div>
   );
@@ -112,25 +188,8 @@ export default function Christmas({ motion, tokens }: SeasonalEffectProps) {
   return (
     <div className="seasonal-effect seasonal-christmas">
       {motion === "full" && <Snowfall opacity={tokens.opacity} accumulate={false} />}
-      {/* Blend a warm tint into dark outlines only, preserving the GIF’s transparency. */}
-      <svg width="0" height="0" focusable="false">
-        <filter id="seasonal-christmas-ink" colorInterpolationFilters="sRGB">
-          <feColorMatrix
-            values="0 0 0 0 .94  0 0 0 0 .81  0 0 0 0 .64  -.67 -.55 -.22 0 .59"
-            result="tint"
-          />
-          <feComposite in="tint" in2="SourceGraphic" operator="atop" result="light" />
-          <feComposite in="light" in2="SourceGraphic" operator="arithmetic" k2=".85" k3=".15" />
-        </filter>
-      </svg>
-      <div className="seasonal-christmas__side seasonal-christmas__side--left">
-        <Garland side="left" />
-        <div className="seasonal-christmas__padoru" />
-      </div>
-      <div className="seasonal-christmas__side seasonal-christmas__side--right">
-        <Garland side="right" />
-        <div className="seasonal-christmas__wordmark" />
-      </div>
+      <ChristmasSide side="left" />
+      <ChristmasSide side="right" />
     </div>
   );
 }
