@@ -478,8 +478,8 @@ func (*AccountController) Logout(c *gin.Context) {
 }
 
 func currentMember(c *gin.Context) (database.User, bool) {
-	uid := sessions.Default(c).Get(memberSessionKey)
-	if uid == nil {
+	uid, ok := sessions.Default(c).Get(memberSessionKey).(int64)
+	if !ok || uid <= 0 {
 		return database.User{}, false
 	}
 	var user database.User
